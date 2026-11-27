@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chedraui · Soporte de Mupis Digitales</title>
+<style>
+  :root{color-scheme:light;--ink:#14273a;--muted:#536678;--line:#dfe8ed;--accent:#126c98;--soft:#e7f3f9}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:linear-gradient(135deg,#f9fcfd 0%,#eff6fa 49%,#e9f2f7 100%);font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+  .topbar{background:#fff;border-bottom:1px solid var(--line)}
+  .top-inner,.workspace,.footer{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+  .top-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brands{display:flex;align-items:center;gap:16px}
+  .brands img{width:247px;height:auto;display:block}
+  .divider{height:28px;border-left:1px solid var(--line)}
+  .retailer{background:#a74012;color:#fff;font-size:.87rem;font-weight:750;padding:5px 14px;border-radius:7px}
+  .access,.completion{color:#304b5f;font-size:.75rem;font-weight:700;background:#f0f6fa;border-radius:100px;padding:6px 12px;white-space:nowrap}
+  .access{border:1px solid var(--line)}
+  .access::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#29846d;margin-right:6px;vertical-align:2px}
+  .workspace{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:clamp(32px,6.5vw,94px);align-items:start;padding-block:76px 44px}
+  .context{padding:12px 0}
+  h1,h2,p{margin:0}
+  .eyebrow{font-size:.73rem;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(2.3rem,4.5vw,3.65rem);line-height:1.06;letter-spacing:-.052em;margin:14px 0 18px;max-width:11em}
+  .intro{color:var(--muted);max-width:38ch}
+  .coverage{margin-top:30px;padding:19px 22px;border-radius:18px;background:linear-gradient(130deg,#134460,#0f304a);color:#fff;box-shadow:0 13px 28px #12375025}
+  .coverage span{display:block;font-size:.85rem;color:#dae8ef}
+  .coverage strong{font-size:1.17rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 52px #183b4b19;overflow:hidden}
+  .card-header{padding:24px 29px 20px;border-bottom:1px solid #e8edf0}
+  .card-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.033em}
+  progress{display:block;width:100%;height:6px;margin-top:18px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#e8f0f4;color:var(--accent)}
+  progress::-webkit-progress-bar{background:#e8f0f4}
+  progress::-webkit-progress-value{background:var(--accent)}
+  progress::-moz-progress-bar{background:var(--accent)}
+  form{padding:0 29px}
+  .slot{display:grid;gap:12px;padding:17px 0 20px;border-bottom:1px solid #e8edf0}
+  .slot-heading{display:flex;gap:12px;align-items:flex-start}
+  .step{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:.8rem;font-weight:750}
+  .complete .step{background:#dff4eb;color:#145e4a}
+  label{display:block;font-weight:750;font-size:.94rem}
+  .hint,.counter,.footer{color:var(--muted);font-size:.78rem}
+  input,select,textarea,button{font:inherit}
+  input,select,textarea{width:100%;padding:11px 14px;min-height:47px;border:1px solid #cbd8e1;border-radius:11px;background:#fff;color:var(--ink)}
+  input::placeholder,textarea::placeholder{color:#627487}
+  textarea{resize:vertical}
+  .counter{text-align:right}
+  .actions{display:flex;justify-content:flex-end;padding:22px 0}
+  button,.cta{display:inline-flex;align-items:center;gap:22px;padding:12px 21px;border:0;border-radius:10px;color:#fff;background:#116b96;font-weight:750;cursor:pointer;text-decoration:none}
+  button:disabled{background:#e2edf3;color:#445d71;cursor:not-allowed}
+  :focus-visible{outline:3px solid #126c98;outline-offset:3px}
+  .result{padding:29px}
+  .result h2,.result p{margin-bottom:14px}
+  .notice{margin:15px 29px 0;padding:11px 14px;background:#fff3e7;color:#75350e;border-radius:8px}
+  .footer{text-align:center;padding:0 0 26px}
+  @media(max-width:800px){.workspace{grid-template-columns:1fr;gap:23px;padding-top:28px}.context{padding:4px 0}.coverage{margin-top:19px}.intro{max-width:58ch}}
+  @media(max-width:480px){.top-inner,.workspace,.footer{width:calc(100% - 32px)}.top-inner{min-height:64px}.brands{gap:9px}.brands img{width:clamp(94px,27vw,122px)}.retailer{padding:4px 8px;font-size:.76rem}.access{font-size:.65rem;padding:4px 7px}.card-header,form,.result{padding-inline:17px}.notice{margin-inline:17px}}
+</style>
+<script src="./form-progress.js" defer></script></head><body>
+<header class="topbar"><div class="top-inner">
+  <div class="brands"><img src="./ism-logo.png" alt="in-Store Media" width="799" height="108"><span class="divider" aria-hidden="true"></span><span class="retailer">Chedraui</span></div>
+  <span class="access">Acceso directo</span>
+</div></header>
+<main class="workspace">
+  <aside class="context"><p class="eyebrow">Servicio de asistencia</p><h1>Reporta una incidencia en tus mupis.</h1>
+  <p class="intro">Selecciona la sucursal y describe qué ocurre. Guarda el folio que aparece al registrar el reporte.</p>
+  <div class="coverage"><strong>Mupis Digitales</strong><span>15 sucursales de Inmobiliaria Chedraui</span></div></aside>
+  <section class="card" aria-label="Registro de incidencias">
+    <div class="card-header">
+      <div class="card-title"><h2>Cuéntanos qué ocurre</h2><span class="completion"><span id="completed">0</span>/4 completos</span></div>
+      <progress id="progress" value="0" max="4" aria-label="Progreso del formulario"></progress>
+    </div>
+    
+    <form id="support-form" method="post" action="https://portal-soporte-chedraui.chelito-esteban91.workers.dev/tickets">
+      <input type="hidden" name="openedAt" value="">
+      <div hidden><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="slot">
+        <div class="slot-heading"><span class="step" aria-hidden="true">1</span><div><label for="name">Nombre del solicitante</label><p class="hint">Persona que reporta la incidencia</p></div></div>
+        <input id="name" name="name" data-step value="" autocomplete="name" placeholder="Nombre y apellido" minlength="3" maxlength="100" required>
+      </div>
+      <div class="slot">
+        <div class="slot-heading"><span class="step" aria-hidden="true">2</span><div><label for="store">Sucursal</label><p class="hint">Tienda donde está instalado el mupi</p></div></div>
+        <select id="store" name="store" data-step required><option value="" disabled selected>Selecciona una sucursal</option><option value="ajusco">Ajusco</option><option value="alfredo-del-mazo">Alfredo del Mazo</option><option value="anfora">Ánfora</option><option value="coapa">Coapa</option><option value="cuajimalpa">Cuajimalpa</option><option value="eduardo-molina">Eduardo Molina</option><option value="el-juguete">El Juguete</option><option value="merida-caucel">Mérida Caucel</option><option value="merida-norte">Mérida Norte</option><option value="metepec">Metepec</option><option value="mundo-e">Mundo E</option><option value="pedregal">Pedregal</option><option value="santa-fe">Santa Fe</option><option value="tenayuca">Tenayuca</option><option value="xochimilco">Xochimilco</option></select>
+      </div>
+      <div class="slot">
+        <div class="slot-heading"><span class="step" aria-hidden="true">3</span><div><label for="email">Correo de contacto</label><p class="hint">A este correo te contactaremos y enviaremos las notificaciones y avances de tu incidente.</p></div></div>
+        <input id="email" name="email" data-step value="" type="email" autocomplete="email" placeholder="nombre@empresa.com" maxlength="254" required>
+      </div>
+      <div class="slot">
+        <div class="slot-heading"><span class="step" aria-hidden="true">4</span><div><label for="details">Comentarios</label><p class="hint">Describe el problema y señala dónde está el mupi</p></div></div>
+        <textarea id="details" name="details" data-step rows="5" minlength="12" maxlength="2000" placeholder="¿Qué está ocurriendo y desde cuándo?" required></textarea>
+        <p class="counter"><span id="details-count">0</span>/12 mínimo</p>
+      </div>
+      <p id="form-message" class="notice" role="alert" hidden></p>
+      <div class="actions"><button type="submit">Enviar ticket <span aria-hidden="true">→</span></button></div>
+    </form></section>
+</main><footer class="footer">Operado por in-Store Media para Inmobiliaria Chedraui.</footer>
+</body></html>
