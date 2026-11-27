@@ -5,6 +5,7 @@ if (form) {
   const progress = document.querySelector("#progress");
   const total = document.querySelector("#completed");
   const comments = document.querySelector("#details");
+  const evidence = document.querySelector("#evidence");
   const count = document.querySelector("#details-count");
   const endpoint = new URL(form.action);
   const onPages = endpoint.origin !== window.location.origin;
@@ -26,7 +27,15 @@ if (form) {
     progress.value = complete;
     total.textContent = complete;
     count.textContent = comments.value.trim().length;
+    const files = [...evidence.files];
+    let evidenceError = "";
+    if (files.length > 3) evidenceError = "Adjunta máximo 3 archivos.";
+    else if (files.reduce((size, file) => size + file.size, 0) > 10 * 1024 * 1024) {
+      evidenceError = "La evidencia debe sumar máximo 10 MB.";
+    }
+    evidence.setCustomValidity(evidenceError);
     submit.disabled = sending || complete !== fields.length;
+    if (evidenceError) evidence.reportValidity();
   }
 
   form.addEventListener("input", update);
@@ -42,7 +51,7 @@ if (form) {
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        body: new URLSearchParams(new FormData(form)),
+        body: new FormData(form),
       });
       const result = await response.json();
       if (!response.ok || typeof result.folio !== "string") {
